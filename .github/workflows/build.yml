@@ -30,18 +30,37 @@ jobs:
 
       - name: Show environment
         run: |
-          java -version
-          gradle --version
+          java -version 2>&1
+          gradle --version 2>&1
           echo "ANDROID_HOME=$ANDROID_HOME"
-          ls "$ANDROID_HOME/platforms" || true
+          ls "$ANDROID_HOME/platforms" 2>&1 || true
+          ls "$ANDROID_HOME/build-tools" 2>&1 || true
 
       - name: Build debug APK
-        run: gradle assembleDebug --no-daemon --stacktrace
+        run: |
+          set +e
+          gradle assembleDebug --no-daemon --stacktrace > build.log 2>&1
+          code=$?
+          if [ $code -ne 0 ]; then
+            {
+              echo "## Build failed (exit $code)"
+              echo '```'
+              grep -nE "FAILURE|What went wrong|Caused by|error:|Could not|Execution failed|> Task .* FAILED|Unsupported|not found|requires" build.log | head -n 50
+              echo '```'
+              echo "## Last 40 lines"
+              echo '```'
+              tail -n 40 build.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit $code
+          fi
 
       - name: Upload APK
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: StickerSnap-debug
-          path: app/build/outputs/apk/debug/*.apk
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            build.log
           if-no-files-found: warn
