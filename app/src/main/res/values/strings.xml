@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">取表情</string>
+    <string name="a11y_desc">用于读取你长按的控件在屏幕上的位置，以便截取并保存到相册。本应用不收集、不上传任何屏幕内容，全部处理都在本机完成。</string>
+</resources>

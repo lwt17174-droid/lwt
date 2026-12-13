@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.yg.stickersnap'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.yg.stickersnap"
+        minSdk 30
+        targetSdk 34
+        versionCode 2
+        versionName "0.2"
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // 不依赖任何第三方库，dex 只有自己的代码
+    buildFeatures {
+        buildConfig false
+    }
+}
+
+// 没有 dependencies 块，是故意的
